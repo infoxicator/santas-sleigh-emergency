@@ -1,0 +1,22 @@
+// Cloudflare deployment: `npm run deploy` (builds dist/ with Vite, then `wrangler deploy`).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "santas-sleigh-emergency",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Every request goes through the Worker first so the magic-link access gate covers the pages too.
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "RoomDO" },
+      { "name": "GEMINI", "class_name": "GeminiProxy" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomDO", "GeminiProxy"] }],
+  "observability": { "enabled": true }
+}

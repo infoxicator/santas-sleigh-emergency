@@ -1,0 +1,30 @@
+{
+  "name": "santas-sleigh-emergency",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A magical Christmas Eve video call with Santa for little kids.",
+  "scripts": {
+    "dev": "node server/index.js",
+    "start": "node server/index.js",
+    "dev:hot": "SANTA_HOT=1 node server/index.js",
+    "lan": "vite build --logLevel error && SANTA_NO_BUILD=1 \"${SANTA_NODE:-$HOME/.nvm/versions/node/v20.11.1/bin/node}\" server/index.js",
+    "build": "vite build",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:all": "vitest run && playwright test",
+    "cf:dev": "vite build --logLevel error && wrangler dev",
+    "deploy": "vite build --logLevel error && wrangler deploy"
+  },
+  "dependencies": {
+    "@daily-co/daily-js": "^0.96.0",
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

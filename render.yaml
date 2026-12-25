@@ -1,0 +1,24 @@
+# Render Blueprint: one free web service (Node + WebSockets) that serves the TV page,
+# the /parent phone remote, the WebSocket rooms and the Gemini/Tavus proxies over HTTPS.
+# Render → New → Blueprint → pick this repo. Fill in the keys it asks for (all optional).
+services:
+  - type: web
+    name: santas-sleigh-emergency
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: SANTA_NO_BUILD=1 node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.12.0"
+      - key: SANTA_ACCESS_KEY # the magic-link secret; Render generates a random one
+        generateValue: true
+      - key: TAVUS_API_KEY
+        sync: false
+      - key: TAVUS_REPLICA_ID
+        sync: false
+      - key: TAVUS_PERSONA_ID
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

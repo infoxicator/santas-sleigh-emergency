@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1b0a05" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Santa remote</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>" />
+    <link rel="stylesheet" href="/src/parent/parent.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="row">
+        <b class="title">🎅 Santa remote</b>
+        <span class="pill" id="conn">connecting…</span>
+        <span class="pill" id="tv">TV ?</span>
+      </div>
+      <div class="row">
+        <span class="mini-stars" id="mini-stars"></span>
+        <span class="pill" id="phase">setup</span>
+        <span class="pill" id="provider">rehearsal</span>
+        <span class="pill speaking" id="speaking" hidden>🎙 Santa talking</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>📞 Call</h2>
+        <div class="grid g3">
+          <button data-control="ring" class="green">Ring 📞</button>
+          <button data-control="answer">Answer ✅</button>
+          <button data-control="end_call" class="red">Goodbye 👋</button>
+        </div>
+        <div class="grid g2 mt">
+          <button data-control="reset" class="ghost">↺ Reset stars</button>
+          <button data-phase="setup" class="ghost">⚙️ TV setup screen</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>⭐ Magic Stars</h2>
+        <input id="item-seen" placeholder="What did they show? (optional: 'red fire truck')" />
+        <div class="grid g5 stars" id="star-buttons"></div>
+      </section>
+
+      <section>
+        <h2>🖍️ Drawing</h2>
+        <input id="drawing-title" placeholder="Drawing name (optional: 'Rainbow Reindeer')" />
+        <button id="capture" class="big gold">📸 Snap drawing → sleigh NOW</button>
+        <div class="drawing-preview" id="drawing-preview" hidden><img id="drawing-img" alt="Last captured drawing" /><span id="drawing-caption"></span></div>
+      </section>
+
+      <section>
+        <h2>✨ Effects</h2>
+        <div class="grid g3">
+          <button data-effect="magic_sparkles">✨ Sparkles</button>
+          <button data-effect="jingle_bells">🔔 Bells</button>
+          <button data-effect="snow_storm">❄️ Snow</button>
+          <button data-effect="rudolph_glow">🔴 Rudolph</button>
+          <button data-effect="reindeer_jump">🦌 Jump</button>
+          <button data-mood="laughing">😂 Ho ho!</button>
+        </div>
+        <div class="grid g4 mt">
+          <button data-mood="love" class="ghost">❤️</button>
+          <button data-mood="surprised" class="ghost">❗</button>
+          <button data-mood="proud" class="ghost">⭐</button>
+          <button data-mood="thinking" class="ghost">💭</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>🛷 Finale</h2>
+        <button id="launch" class="big red">🚀 3·2·1 Launch sleigh</button>
+        <div class="grid g3 mt">
+          <button data-present="left">⬅️🎁 Left</button>
+          <button data-present="center">⬇️🎁 Middle</button>
+          <button data-present="right">🎁➡️ Right</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>🗣️ Santa lines <small>(Rehearsal speaks them · AI Santas repeat them)</small></h2>
+        <div id="script"></div>
+        <div class="say-row mt">
+          <input id="say-text" placeholder="Type anything for Santa to say…" />
+          <button id="say-btn">Say</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>🤫 Whisper to AI Santa <small>(AI Santas only)</small></h2>
+        <div class="grid g1">
+          <button data-nudge="Look carefully at the camera right now and describe out loud, in one or two short sentences, exactly what you see. Only things that are really there. Then ask the kids about it.">👀 What do you see?</button>
+          <button data-nudge="Move on to the next Magic Star now.">➡️ Next star please</button>
+          <button data-nudge="The little one is shy. Be extra gentle and slow, give an easy choice.">🧸 Be extra gentle</button>
+          <button data-nudge="Time is nearly up. Do the countdown, launch the sleigh, drop presents and say goodbye.">⏩ Speed up to the finale</button>
+          <button data-nudge="Say goodnight now: they need to sleep so you can visit. Then wave goodbye.">🌙 Wrap up &amp; goodbye</button>
+        </div>
+        <div class="say-row mt">
+          <input id="nudge-text" placeholder="Custom whisper (kids never hear this)…" />
+          <button id="nudge-btn">Send</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>📜 Live log</h2>
+        <ol class="log" id="log"></ol>
+      </section>
+    </main>
+    <script type="module" src="/src/parent/main.js"></script>
+  </body>
+</html>

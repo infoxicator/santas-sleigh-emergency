@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a0f08" />
+    <title>Santa's Sleigh Emergency</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/tv/styles.css" />
+  </head>
+  <body>
+    <div id="app" data-phase="setup">
+      <!-- Backgrounds -->
+      <div class="bg workshop" aria-hidden="true">
+        <div class="wall"></div>
+        <div class="window w1"><div class="pane"></div></div>
+        <div class="window w2"><div class="pane"></div></div>
+        <div class="garland"></div>
+        <div class="lights"></div>
+        <div class="fireplace"><div class="flame"></div></div>
+        <div class="floor"></div>
+      </div>
+      <div class="bg night" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="twinkles"></div>
+        <div class="aurora"></div>
+      </div>
+
+      <!-- 5 Magic Stars -->
+      <div class="stars-bar" id="stars" aria-label="Magic stars"></div>
+
+      <!-- Santa's FaceTime window -->
+      <div class="santa-window" id="santa-window">
+        <div class="santa-room"></div>
+        <div id="santa-face" class="santa-face"></div>
+        <video id="santa-video" class="santa-video" autoplay playsinline></video>
+        <audio id="santa-audio" autoplay></audio>
+        <div class="connecting" id="connecting">
+          <div class="bells"><span></span><span></span><span></span></div>
+        </div>
+        <div class="mood-pop" id="mood-pop"></div>
+        <div class="frame-shine"></div>
+      </div>
+
+      <!-- Sleigh + reindeer stage -->
+      <div class="stage" id="stage">
+        <div class="stage-inner" id="stage-inner"></div>
+        <div class="ornament" id="ornament" hidden>
+          <div class="ornament-hook"></div>
+          <div class="ornament-frame"><img id="ornament-img" alt="" /></div>
+        </div>
+      </div>
+
+      <!-- Rooftops for the finale -->
+      <div class="rooftops" id="rooftops" aria-hidden="true">
+        <div class="house left" data-side="left"><div class="chimney"></div><div class="roof"></div><div class="walls"><i></i><i></i></div></div>
+        <div class="house center" data-side="center"><div class="chimney"></div><div class="roof"></div><div class="walls"><i></i><i></i></div></div>
+        <div class="house right" data-side="right"><div class="chimney"></div><div class="roof"></div><div class="walls"><i></i><i></i></div></div>
+      </div>
+
+      <!-- Kids' camera bubble -->
+      <div class="kid-bubble" id="kid-bubble">
+        <video id="kid-video" autoplay playsinline muted></video>
+        <div class="bubble-ring"></div>
+        <div class="flash" id="flash"></div>
+        <div class="wand" id="wand"></div>
+      </div>
+
+      <canvas id="fx" class="fx"></canvas>
+      <div class="countdown" id="countdown"></div>
+
+      <!-- Phone ringing -->
+      <div class="overlay ringing" id="ringing">
+        <div class="phone">
+          <svg viewBox="0 0 200 200" class="phone-svg">
+            <defs>
+              <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8" /><stop offset=".5" stop-color="#f2c14e" /><stop offset="1" stop-color="#b8860b" /></linearGradient>
+            </defs>
+            <path d="M52 38c8-8 20-8 26 0l14 18c5 7 4 16-2 22l-9 8c6 14 20 30 34 36l8-9c6-6 15-7 22-2l18 14c8 6 8 18 0 26l-10 10c-12 12-46 4-78-28S40 50 52 38z" fill="url(#gold)" stroke="#8a5a00" stroke-width="3" />
+          </svg>
+          <div class="ring-waves"><i></i><i></i><i></i></div>
+        </div>
+        <div class="caller"><div class="caller-face" id="caller-face"></div></div>
+        <button class="answer" id="answer-btn" aria-label="Answer Santa's call">
+          <svg viewBox="0 0 100 100"><path d="M50 14c-4 0-7 3-7 7v3c-11 3-19 13-19 25v16l-7 9v4h66v-4l-7-9V49c0-12-8-22-19-25v-3c0-4-3-7-7-7zm-9 70a9 9 0 0018 0z" fill="#fff" /></svg>
+        </button>
+      </div>
+
+      <!-- Goodbye -->
+      <div class="overlay goodbye" id="goodbye">
+        <h1 class="merry">Merry Christmas!</h1>
+      </div>
+
+      <!-- Parent setup (hidden once the magic starts) -->
+      <div class="overlay setup" id="setup">
+        <form class="setup-card" id="setup-form" autocomplete="off">
+          <h1>🎅 Santa's Sleigh Emergency</h1>
+          <p class="sub">Grown-up setup. The kids never see this screen.</p>
+
+          <fieldset>
+            <legend>Which call?</legend>
+            <div class="providers modes">
+              <label><input type="radio" name="mode" value="eve" /> <b>🌙 Christmas Eve</b> <span>Sleigh emergency: light 5 Magic Stars so Santa can fly tonight</span></label>
+              <label><input type="radio" name="mode" value="day" /> <b>🎁 Christmas Day</b> <span>Thank-you call: Santa asks about presents, then a reindeer victory lap</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>The kids</legend>
+            <div class="kid-row"><input name="k1name" placeholder="Name (e.g. Mia)" required /><input name="k1say" placeholder="Sounds like (e.g. Mee-ah)" class="say" /><input name="k1age" placeholder="Age" inputmode="numeric" maxlength="2" class="age" /></div>
+            <div class="kid-row"><input name="k2name" placeholder="Second child (optional)" /><input name="k2say" placeholder="Sounds like" class="say" /><input name="k2age" placeholder="Age" inputmode="numeric" maxlength="2" class="age" /></div>
+            <label class="toy-row">🐶 Cuddly friend in Santa's arms <input name="toy" value="Snowy" placeholder="Toy's name (leave empty for none)" /></label>
+            <textarea name="facts" rows="2" placeholder="Fun facts for Santa: favorite toy, pet's name, something they're proud of…"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>Santa's magic</legend>
+            <div class="providers" id="providers">
+              <label><input type="radio" name="provider" value="tavus" /> <b>Tavus</b> <span>Video Santa by Tavus (its Santa face needs a paid Tavus plan)</span> <em data-badge="tavus"></em></label>
+              <label><input type="radio" name="provider" value="gemini" /> <b>Gemini Live</b> <span>Free AI voice + vision, real-looking animated Santa</span> <em data-badge="gemini"></em></label>
+              <label><input type="radio" name="provider" value="openai" /> <b>OpenAI GPT-Live</b> <span>gpt-live-1.2: full-duplex voice + live camera video, same animated Santa</span> <em data-badge="openai"></em></label>
+              <label><input type="radio" name="provider" value="rehearsal" checked /> <b>Rehearsal / Puppet</b> <span>No keys. You drive Santa's lines from your phone</span> <em class="ok">always works</em></label>
+            </div>
+            <label class="voice-row">🗣️ Santa's voice (Gemini, British accent)
+              <select name="geminiVoice">
+                <option value="">Algenib: deep &amp; gravelly (default)</option>
+                <option value="Gacrux">Gacrux: mature &amp; warm</option>
+                <option value="Sadaltager">Sadaltager: wise storyteller</option>
+                <option value="Charon">Charon: clear newsreader</option>
+                <option value="Iapetus">Iapetus: clear &amp; friendly</option>
+                <option value="Algieba">Algieba: smooth</option>
+              </select>
+            </label>
+            <details class="keys">
+              <summary>API keys &amp; IDs (optional: <code>.env</code> is better)</summary>
+              <input name="tavusApiKey" placeholder="Tavus API key" type="password" />
+              <input name="tavusReplicaId" placeholder="Tavus Santa replica / face ID (e.g. r…)" />
+              <input name="tavusPersonaId" placeholder="Tavus persona ID (optional, auto-created)" />
+              <input name="geminiApiKey" placeholder="Gemini API key" type="password" />
+              <input name="openaiApiKey" placeholder="OpenAI API key (for GPT-Live)" type="password" />
+            </details>
+          </fieldset>
+
+          <div class="cam-check">
+            <video id="setup-video" autoplay playsinline muted></video>
+            <div class="cam-msg" id="cam-msg">Camera preview appears here</div>
+          </div>
+
+          <div class="remote">
+            <img id="qr" alt="QR code for the parent remote" />
+            <div>
+              <b>Phone remote</b>
+              <a id="parent-link" target="_blank" rel="noopener"></a>
+              <small>Same Wi-Fi. Trigger magic, Santa lines and the drawing snapshot from your phone.</small>
+            </div>
+          </div>
+
+          <div class="setup-actions">
+            <button type="button" id="btn-camera" class="ghost">📷 Test camera</button>
+            <button type="submit" class="primary" id="btn-ready">Ready ✨ (wait for my phone)</button>
+            <button type="button" class="primary green" id="btn-ring">Ring now 📞</button>
+          </div>
+          <p class="tiny">Shortcuts on this screen: <b>R</b> ring · <b>1-5</b> stars · <b>D</b> drawing · <b>L</b> launch · <b>←/↓/→</b> presents · <b>S</b> snow · <b>J</b> bells · <b>F</b> fullscreen · <b>Esc</b> setup</p>
+        </form>
+      </div>
+
+      <div class="parent-hint" id="parent-hint"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+    <script type="module" src="/src/tv/main.js"></script>
+  </body>
+</html>
